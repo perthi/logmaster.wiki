@@ -1,5 +1,5 @@
 # Welcome to the logmaster wiki
-Logmaster is logging system that lest you write custom log messages in the code.
+Logmaster is logging system that lets you write custom log messages in the code using printf formatting.
 Messages can be written according to various log levels, or sub systems.
 
 It consist of two major parts
