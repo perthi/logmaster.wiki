@@ -8,7 +8,7 @@ It consist of two major parts
 
 The logging system can be configured for various sub system. It is possible to set different loglevel for different sub systems.
 
-From the logging systems point of view exception are just a subsystem, that is when an exception is thrown using the exeption system ,then a log messaeg of sub-type exception wit severity ERROR or FATAL is generated. These messages is written to log files just as any other log message.
+From the logging systems point of view exception are just a subsystem, that is when an exception is thrown using the exeption system ,then a log message of sub-type exception wit severity ERROR or FATAL is generated. These messages is written to log files just as any other log message.
 
 
 
