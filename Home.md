@@ -24,12 +24,9 @@ G_INFO("The age of the universe is %d", 42);
 
 ```
 
-# TEST2
-Creating a token (and signing) is equally easy.
+## Simple Assert Statement
 ```c++
-auto token = jwt::create()
-	.set_issuer("auth0")
-	.set_type("JWS")
-	.set_payload_claim("sample", std::string("test"))
-	.sign(jwt::algorithm::hs256{"secret"});
+int one =1;
+int two = 2;
+G_ASSERT_ERROR( one == two, "%d and %d are not equal", one, two ); 
 ```
