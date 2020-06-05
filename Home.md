@@ -20,8 +20,18 @@ There are a couple of concepts that is important to understand in order to use t
 
 
 ## Logging Level 
-The log level refers to the severity of a message. The number of log levels is configurable via XML however it should rarely be necessary to modify these settings
-> aasss> 
+The log level refers to the severity of a message. The number of log levels is configurable via XML however it should rarely be necessary to modify these settings. The interpretation and use of the various log levels is a matter of taste, but is indicated below together with the levels.
+
+By default the following log levels are defined
+
+* DEBUG    messages that might be useful during debugging, but are otherwise not very interesting
+* INFO     messages that might be useful but are typically not necessary to show during normal operation
+* WARNING  messages indicating that is not  some condition that is not normal, but its still safe to operate the software
+* ERROR message indication a malfunction on or condition that is not expected
+* FATAL Critical event or condition that would normally cause an abort of the system or serious malfunction
+
+In addition there is special log level that must be used only for debugging. This level is called FORCE_DEBUG and has special meaning in the system. A FORCE_DEBUG message will always be written to the console (an all other targets) regardless of the configuration of the logging system. This is done for convenience during development so that it is not necessary to modify the logging system to write anything to screen. FORCE_DEBUG should never be used in a production system.
+Example: > FORCE_DEBUG("This message is always written"),
 
 
 # Documentation
