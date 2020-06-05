@@ -1,14 +1,17 @@
-# Welcome to the logmaster wiki
+#Introduction
 Logmaster is logging system that lets you write custom log messages in the code using printf formatting.
 Messages can be written according to various log levels, or sub systems.
 
 It consist of two major parts
 * The logging system itself
-* An exception handling system that formats the log messages exactly the same way as the logging system.
+* An exception handling system that formats the log messages exactly the same way as the logging system in addition to throwing an exception where the exception is the log message object
 
-The logging system can be configured for various sub system. It is possible to set different loglevel for different sub systems.
+The logging system can be configured for various sub system. It is possible to set different loglevel for different sub systems. The available sub systems are configured using XML
 
 From the logging systems point of view exception are just a subsystem, that is when an exception is thrown using the exception system ,then a log message of sub-type exception wit severity ERROR or FATAL is generated. These messages is written to log files just as any other log message.
+
+# Documentation
+This page contain only very basic documentation. Full documentation can be obtained by downloading the source code and run doxygen. It will generate bot html and pdf documentation of usage, as well as full class documentation
 
 
 # Quick Start by Examples
@@ -25,6 +28,21 @@ G_INFO("The age of the universe is %d", 42);
 ```
 
 ## Simple Assert Statement
+Each log macro also has an "assert" version that takes an expression as the first argument
+and writes a message if the condition fails, and the corresponding loglevel is set.
+```c++
+SET_LOGLEVEL("--all-off --all-fatal"); //loglevel is ERROR for all subsystems
+int one =1;
+int two = 2;
+
+ // nothing written because log level is FATAL which is more sever than the log message which is just ERROR
+G_ASSERT_ERROR( one == two, "%d and %d are not equal", one, two );
+
+// Written, assertion failed (because on is not equal to two), and also the log level is set  to FATAL
+G_ASSERT_FATAL( one == two, "%d and %d are not equal", one, two ); 
+```
+
+## Simple Exception
 ```c++
 int one =1;
 int two = 2;
