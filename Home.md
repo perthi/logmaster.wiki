@@ -16,6 +16,12 @@ From the logging systems point of view exception are just a subsystem, that is w
 # TEST
 Creating a token (and signing) is equally easy.
 ```c++
+#include <logging/LLogApi.h>
+using namespace LOGMASTER
+
+int age = 42;
+G_INFO("The age of the universe is %d", 42);
+
 auto token = jwt::create()
 	.set_issuer("auth0")
 	.set_type("JWS")
