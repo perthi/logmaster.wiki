@@ -112,6 +112,7 @@ catch( GException &e )
 
 ## Simple Exception with Assert
 ```c++
+#include <exception/GException.h>
 int one =1;
 int two = 2;
 
