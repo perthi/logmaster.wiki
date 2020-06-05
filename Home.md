@@ -16,6 +16,7 @@ There are a couple of concepts that is important to understand in order to use t
 > * logging level
 > * logging sub system
 > * logging target
+> * logging format
 > * logging macros
 
 
@@ -46,6 +47,16 @@ By default the following log levels are defined
 In addition there is special log level that must be used only for debugging. This level is called FORCE_DEBUG and has special meaning in the system. A FORCE_DEBUG message will always be written to the console (an all other targets) regardless of the configuration of the logging system. This is done for convenience during development so that it is not necessary to modify the logging system to write anything to screen. FORCE_DEBUG should never be used in a production system.
 Example: > FORCE_DEBUG("This message is always written"),
 
+## Sub Systems
+The log messages can be divided in to several sub systems (e.eg categories). The sub division into categories is vertical to the logging levels, meaning that for each sub system there is a complete set of logging macros for each level. A sub system can be for instance messages that is only related to the database. If on want to write
+a message related to the database, one would typically write something like.
+> DB_INFO("some information from the database ");
+The message will indicate that the severity is INFO and that the sub system is database, the generated message would look something like
+> <Info:Database>          22:55:36; ../;helloworld.cpp;main;[line 38]	some information from the database
+
+This subdivisions into categories facilitates the following two important  features
+* It makes it possible to filer out relevant messages from the log file or the logging database
+* It makes it possible to configure different parts of the system with different log levels. A typical use case is that on is for instance debugging the database so all messages is needed for this sub system, however one is not interested in any messages form other parts of the system so these messaged can be turned off.
 
 # Documentation
 This page contain only very basic documentation. Full documentation can be obtained by downloading the source code and run doxygen. It will generate bot html and pdf documentation of usage, as well as full class documentation
