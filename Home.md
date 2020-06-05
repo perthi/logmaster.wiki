@@ -22,3 +22,13 @@ auto token = jwt::create()
 	.set_payload_claim("sample", std::string("test"))
 	.sign(jwt::algorithm::hs256{"secret"});
 ```
+
+# TEST2
+Creating a token (and signing) is equally easy.
+```c++
+auto token = jwt::create()
+	.set_issuer("auth0")
+	.set_type("JWS")
+	.set_payload_claim("sample", std::string("test"))
+	.sign(jwt::algorithm::hs256{"secret"});
+```
