@@ -13,10 +13,10 @@ From the logging systems point of view exception are just a subsystem, that is w
 # Concepts
 There are a couple of concepts that is important to understand in order to use the Logmaster successfully. These concepts are explained briefly below.
 
-* logging level
-* logging sub system
-* logging target
-* logging macros
+> * logging level
+> * logging sub system
+> * logging target
+> * logging macros
 
 
 ## Logging Level 
