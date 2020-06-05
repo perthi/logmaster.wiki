@@ -8,11 +8,12 @@ It consist of two major parts
 
 The logging system can be configured for various sub system. It is possible to set different loglevel for different sub systems.
 
-From the logging systems point of view exception are just a subsystem, that is when an exception is thrown using the exeption system ,then a log message of sub-type exception wit severity ERROR or FATAL is generated. These messages is written to log files just as any other log message.
-
+From the logging systems point of view exception are just a subsystem, that is when an exception is thrown using the exception system ,then a log message of sub-type exception wit severity ERROR or FATAL is generated. These messages is written to log files just as any other log message.
 
 
 # Quick Start By Examples
-`#include <logging/LogMsg.h>`
-`const char mydb[] = "my_database";`
-`DB_ERROR("This is a message from the database: %s, the answer to the universe is %d", mydb, 42);`
+`#include <logging/LogMsg.h>
+const char mydb[] = "my_database";
+DB_ERROR("This is a message from the database: %s, the answer to the universe is %d", mydb, 42);`
+
+
