@@ -25,12 +25,12 @@ The log level refers to the severity of a message and the logging system.  The c
 
 Example: Lets  the log level is ERROR, then the message
 > G_INFO("This is a message");
+
 Will not be generated because  because the severity of the message is INFO which is less severe than ERROR.
 
 However the messages
 > G_ERROR("This is a message");
 > G_FATAL("This is a message");
-
 
 Will be generated because the severity of the message is either equal to or more severe than the current configuration of the logging system.
 
