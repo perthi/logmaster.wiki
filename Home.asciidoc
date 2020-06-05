@@ -12,7 +12,7 @@ From the logging systems point of view exception are just a subsystem, that is w
 
 
 # Quick Start By Examples
-``` #include <logging/LogMsg.h>
+```c++ #include <logging/LogMsg.h>
 const char mydb[] = "my_database";
 DB_ERROR("This is a message from the database: %s, the answer to the universe is %d", mydb, 42);```
 
