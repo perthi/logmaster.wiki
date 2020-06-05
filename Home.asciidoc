@@ -16,6 +16,7 @@ From the logging systems point of view exception are just a subsystem, that is w
 const char mydb[] = "my_database";
 DB_ERROR("This is a message from the database: %s, the answer to the universe is %d", mydb, 42);```
 
+# TEST
 Creating a token (and signing) is equally easy.
 ```c++
 auto token = jwt::create()
