@@ -29,6 +29,7 @@ Example: Lets  the log level is ERROR, then the message
 Will not be generated because  because the severity of the message is INFO which is less severe than ERROR.
 
 However the messages
+
 > G_ERROR("This is a message");
 > G_FATAL("This is a message");
 
@@ -50,9 +51,13 @@ Example: > FORCE_DEBUG("This message is always written"),
 ## Sub Systems
 The log messages can be divided in to several sub systems (e.eg categories). The sub division into categories is vertical to the logging levels, meaning that for each sub system there is a complete set of logging macros for each level. A sub system can be for instance messages that is only related to the database. If on want to write
 a message related to the database, one would typically write something like.
+
 > DB_INFO("some information from the database ");
+
 The message will indicate that the severity is INFO and that the sub system is database, the generated message would look something like
+
 > <Info:Database>          22:55:36; ../;helloworld.cpp;main;[line 38]	some information from the database
+
 
 This subdivisions into categories facilitates the following two important  features
 * It makes it possible to filer out relevant messages from the log file or the logging database
