@@ -20,7 +20,20 @@ There are a couple of concepts that is important to understand in order to use t
 
 
 ## Logging Level 
-The log level refers to the severity of a message. The number of log levels is configurable via XML however it should rarely be necessary to modify these settings. The interpretation and use of the various log levels is a matter of taste, but is indicated below together with the levels.
+The log level refers to the severity of a message and the logging system.  The current logging lelve of the logging system is compared with the logging level of the log message to decide wether or not a message should be generated. 
+
+Example: Lets  the log level is ERROR, then the message
+> G_INFO("This is a message");
+Will not be generated because  because the severity of the message is INFO which is less severe than ERROR.
+
+However the messages
+> G_ERROR("This is a message");
+> G_FATAL("This is a message");
+
+
+Will be generated because the severity of the message is either equal to or more severe than the current configuration of the logging system.
+
+The number of log levels is configurable via XML however it should rarely be necessary to modify these settings. The interpretation and use of the various log levels is a matter of taste, but is indicated below together with the levels.
 
 By default the following log levels are defined
 
