@@ -44,7 +44,33 @@ G_ASSERT_FATAL( one == two, "%d and %d are not equal", one, two );
 
 ## Simple Exception
 ```c++
+
+try
+{
+  EXCEPTION( "This is an exception" ); 
+}
+catch( GException &e )
+{
+   cout << e.what() << endl; // prints out the full message according to the format settings << endl;
+   cout << e.GetMessageL()->fMsgBody << endl; // print out  "This is an exception" 
+}
+
+```
+
+
+## Simple Exception with Assert
+```c++
 int one =1;
 int two = 2;
-G_ASSERT_ERROR( one == two, "%d and %d are not equal", one, two ); 
+
+try
+{
+   G_ASSERT_EXCEPTION( one == two, "%d and %d are not equal", one, two ); 
+}
+catch( GException &e )
+{
+   cout << e.what() << endl; // prints out the full message according to the format settings
+}
+
+
 ```
