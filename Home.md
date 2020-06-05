@@ -10,12 +10,25 @@ The logging system can be configured for various sub system. It is possible to s
 
 From the logging systems point of view exception are just a subsystem, that is when an exception is thrown using the exception system ,then a log message of sub-type exception wit severity ERROR or FATAL is generated. These messages is written to log files just as any other log message.
 
+# Concepts
+There are a couple of concepts that is important to understand in order to use the Logmaster successfully. These concepts are explained briefly below.
+
+* logging level
+* logging sub system
+* logging target
+* logging macros
+
+
+## Logging Level 
+The log level refers to the severity of a message. The number of log levels is configurable via XML however it should rarely be necessary to modify these settings
+> aasss> 
+
+
 # Documentation
 This page contain only very basic documentation. Full documentation can be obtained by downloading the source code and run doxygen. It will generate bot html and pdf documentation of usage, as well as full class documentation
 
 
 # Quick Start by Examples
-This section
 ## Simple log message
 Writing a log message easy. The syntax is exactly the same as for printf
 ```c++
@@ -72,5 +85,13 @@ catch( GException &e )
    cout << e.what() << endl; // prints out the full message according to the format settings
 }
 
-
 ```
+
+#Configuration of the Logging System
+
+
+
+#Auto Generation of source Macros code for the Logging system
+
+
+
